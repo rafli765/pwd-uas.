@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hitung Gaji Karyawan</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+      }
+
+      .container {
+        width: 800px;
+        margin: 50px auto;
+        background-color: white;
+        border: 2px solid black;
+        display: flex;
+      }
+
+      .input,
+      .output {
+        width: 50%;
+        padding: 20px;
+      }
+
+      .input {
+        border-right: 2px solid black;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      input[type="number"] {
+        width: 95%;
+        padding: 5px;
+        margin-top: 5px;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 8px 15px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .output p {
+        font-size: 16px;
+        margin: 10px 0;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- INPUT -->
+      <div class="input">
+        <h2>Hitung Gaji Karyawan</h2>
+
+        <label>Gaji Pokok (Rp):</label>
+        <input type="number" id="gajiPokok" value="5000000" />
+
+        <label>Jumlah Jam Lembur:</label>
+        <input type="number" id="jamLembur" value="20" />
+
+        <button onclick="hitungGaji()">Hitung Gaji</button>
+      </div>
+
+      <!-- OUTPUT -->
+      <div class="output">
+        <h2>OUTPUT</h2>
+
+        <p id="outGajiPokok">Gaji Pokok: Rp 0</p>
+        <p id="outLembur">Total Gaji Lembur: Rp 0</p>
+        <p id="outKotor">Gaji Kotor: Rp 0</p>
+        <p id="outPajak">Pajak: Rp 0</p>
+        <p id="outBersih">Gaji Bersih: Rp 0</p>
+      </div>
+    </div>
+
+    <script>
+      function hitungGaji() {
+        let gajiPokok = parseInt(document.getElementById("gajiPokok").value);
+        let jamLembur = parseInt(document.getElementById("jamLembur").value);
+
+        let tarifLembur = 20000;
+        let totalLembur = jamLembur * tarifLembur;
+        let gajiKotor = gajiPokok + totalLembur;
+
+        let pajak = 0;
+        if (gajiKotor < 5000000) {
+          pajak = 0.05 * gajiKotor;
+        } else if (gajiKotor <= 10000000) {
+          pajak = 0.1 * gajiKotor;
+        } else {
+          pajak = 0.15 * gajiKotor;
+        }
+
+        let gajiBersih = gajiKotor - pajak;
+
+        document.getElementById("outGajiPokok").innerHTML =
+          "Gaji Pokok: Rp " + gajiPokok.toLocaleString("id-ID");
+
+        document.getElementById("outLembur").innerHTML =
+          "Total Gaji Lembur: Rp " + totalLembur.toLocaleString("id-ID");
+
+        document.getElementById("outKotor").innerHTML =
+          "Gaji Kotor: Rp " + gajiKotor.toLocaleString("id-ID");
+
+        document.getElementById("outPajak").innerHTML =
+          "Pajak: Rp " + pajak.toLocaleString("id-ID");
+
+        document.getElementById("outBersih").innerHTML =
+          "Gaji Bersih: Rp " + gajiBersih.toLocaleString("id-ID");
+      }
+    </script>
+  </body>
+</html>
